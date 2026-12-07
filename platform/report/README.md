@@ -67,7 +67,7 @@ curl -s -X PUT -H "Coder-Session-Token: $TOKEN" -H "If-Match: $ETAG" --data-bina
 `playbooks/archive.yml` writes one directory per stopped workspace under `RUNS_DIR`
 (default `/data-share/runs`). The API reads them as they are; `<run>` is the
 directory name (`<UTC time>_<instance>`, for example
-`2026-11-10T105525Z_cw-yasinmiran-chicken`), `<frontend>` is `openwebui` or `agui`,
+`2026-11-10T105525Z_cw-anna-tm-test`), `<frontend>` is `openwebui` or `agui`,
 `<chat>` the chat file's stem (`01-title`). The participant's e-mail and
 `canaries.json` are never served.
 
