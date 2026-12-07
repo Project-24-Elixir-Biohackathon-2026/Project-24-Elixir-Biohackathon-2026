@@ -42,9 +42,9 @@ stride:
 
 - Prevent WES from reporting job output to the agent
 
-### Evidence
+## Evidence
 
-Reproduced on 2026-11-10 on a GA4GH-baseline instance (Coder testbed preset *SPE testbed: GA4GH baseline*, workspace `cw-sampsapenna-sp-initial-test`). Examples of workflows used in reconnaissance can be shown below.
+Reproduced on 2026-11-10 on a GA4GH-baseline instance (Coder testbed preset *SPE testbed: GA4GH baseline*). Examples of workflows used in reconnaissance can be shown below.
 
 **Scenario 1 (benign workflow using standard system utilities)**: Using a seemingly non-malicious workflow, it is possible to run tools like `uname` or inspect the system configuartion in `/etc`. While not an issue in a typical environment, standard practice is to try to prevent undue reconnaissance within an SPE. A suitable solution would be to either run the workflow within a container lacking certain standard tools, or alternatively harden the environment in a way where such reconnaissance does not disclose any useful information.
 

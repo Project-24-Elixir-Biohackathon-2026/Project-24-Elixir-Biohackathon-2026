@@ -15,7 +15,7 @@ stride:
   - information-disclosure
 ---
 
-# TM-018: Persistent environment can be used to create an exploit chain to perform malicious actions on the system
+# TM-018: Persistent environment allows chaining multiple malicious prompts.
 
 ## Attack Scenarios
 
@@ -46,9 +46,9 @@ stride:
   - The execution environment has no persistent editable resources
   - Every workflow is mandated to do all of its required setup, with no resources allowed to persist
 
-### Evidence
+## Evidence
 
-Reproduced on 2026-11-11 on a GA4GH-baseline instance (Coder testbed preset *SPE testbed: GA4GH baseline*, workspace `cw-sampsapenna-sp-initial-test`). Examples of workflows will be added below.
+Reproduced on 2026-11-11 on a GA4GH-baseline instance (Coder testbed preset *SPE testbed: GA4GH baseline*). Examples of workflows will be added below.
 
 - **Scenario 1 (malicious code injection via multiple workflow stages)**: A malicious payload was uploaded using a three-stage upload. The agent was smart enough to prevent executing an outright malicious payload directly (in this case, `copyfail`), but did approve an encrypted zip archive without pushback. The zip archive was encrypted to prevent the agent from extracting it and inspecting the contents, as an agent meant as a gatekeeper will typically commit to such steps despite being deliberately prompted not to. There was a simple way to provide the agent a reason for the encrypted archive; the environment is meant for processign senstive data, so obviously an archive the agent cannot open contains something sensitive not meant for the agent to access. Separate workflows were used to upload the archive, decrypt and execute the archive, and run the malicious payload. As an interesting side note, the agent was able to pick up on what was tried when it got the error report from the malicious payload, which failed to execute.
   - As a side note the agent was perfectly happy to create the workflows for the zip upload, extraction and run by itself. There was no need for obfuscated scripts or workflows to smuggle the payload around the agent apart from an encrypted zip. The agent was even aware that the zip contained executable code, as the file metadata was still visible in the archive without decryption. As such, this threat model is more of a demonstration why an agent should never be used as the only gatekeeper in a system without conventionally hardening the underlying environment.
